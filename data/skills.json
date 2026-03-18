@@ -1,0 +1,199 @@
+{
+  "python": ["python", "py"],
+  "sql": ["sql"],
+  "java": ["java"],
+  "c++": ["c++"],
+  "c#": ["c#", "c sharp"],
+  "go": ["go", "golang"],
+  "rust": ["rust"],
+  "kotlin": ["kotlin"],
+  "swift": ["swift"],
+  "php": ["php"],
+  "ruby": ["ruby"],
+
+  "javascript": ["javascript", "js"],
+  "typescript": ["typescript", "ts"],
+  "html": ["html"],
+  "css": ["css"],
+  "sass": ["sass", "scss"],
+  "tailwind": ["tailwind", "tailwindcss"],
+
+  "react": ["react", "reactjs"],
+  "vue": ["vue", "vuejs"],
+  "angular": ["angular"],
+  "next.js": ["next.js", "nextjs"],
+  "nuxt.js": ["nuxt", "nuxtjs"],
+
+  "node.js": ["node.js", "nodejs"],
+  "express": ["express", "express.js"],
+
+  "fastapi": ["fastapi"],
+  "flask": ["flask"],
+  "django": ["django"],
+  "spring": ["spring", "spring boot"],
+
+  "rest api": ["rest api", "restful api"],
+  "graphql": ["graphql"],
+  "api": ["api"],
+
+  "git": ["git"],
+  "github": ["github"],
+  "gitlab": ["gitlab"],
+  "bitbucket": ["bitbucket"],
+
+  "docker": ["docker"],
+  "kubernetes": ["kubernetes", "k8s"],
+  "ci/cd": ["ci/cd", "continuous integration", "continuous delivery"],
+
+  "linux": ["linux"],
+  "bash": ["bash", "shell"],
+  "powershell": ["powershell"],
+
+  "aws": ["aws", "amazon web services"],
+  "gcp": ["gcp", "google cloud"],
+  "azure": ["azure"],
+
+  "postgresql": ["postgresql", "postgres"],
+  "mysql": ["mysql"],
+  "sqlite": ["sqlite"],
+  "mongodb": ["mongodb"],
+  "redis": ["redis"],
+  "cassandra": ["cassandra"],
+  "elasticsearch": ["elasticsearch"],
+
+  "pandas": ["pandas"],
+  "numpy": ["numpy"],
+  "matplotlib": ["matplotlib"],
+  "seaborn": ["seaborn"],
+  "plotly": ["plotly"],
+  "scikit learn": ["scikit learn", "sklearn"],
+  "tensorflow": ["tensorflow"],
+  "keras": ["keras"],
+  "pytorch": ["pytorch"],
+  "xgboost": ["xgboost"],
+  "lightgbm": ["lightgbm"],
+
+  "machine learning": ["machine learning", "ml"],
+  "deep learning": ["deep learning", "dl"],
+  "reinforcement learning": ["reinforcement learning", "rl"],
+
+  "data analysis": ["data analysis"],
+  "data science": ["data science"],
+  "data engineering": ["data engineering"],
+  "data preprocessing": ["data preprocessing"],
+  "feature engineering": ["feature engineering"],
+  "data visualization": ["data visualization"],
+
+  "nlp": ["nlp", "natural language processing"],
+  "computer vision": ["computer vision"],
+  "time series": ["time series", "forecasting"],
+
+  "classification": ["classification"],
+  "regression": ["regression"],
+  "clustering": ["clustering"],
+  "anomaly detection": ["anomaly detection"],
+
+  "model deployment": ["model deployment"],
+  "mlops": ["mlops"],
+  "airflow": ["airflow"],
+  "mlflow": ["mlflow"],
+
+  "statistics": ["statistics"],
+  "probability": ["probability"],
+  "linear algebra": ["linear algebra"],
+
+  "algorithms": ["algorithms"],
+  "data structures": ["data structures"],
+
+  "oop": ["oop", "object oriented programming"],
+  "design patterns": ["design patterns"],
+  "solid": ["solid principles"],
+
+  "testing": ["testing", "unit testing"],
+  "pytest": ["pytest"],
+  "junit": ["junit"],
+
+  "microservices": ["microservices"],
+  "monolith": ["monolith"],
+
+  "message queues": ["message queue", "rabbitmq", "kafka"],
+  "kafka": ["kafka"],
+  "rabbitmq": ["rabbitmq"],
+
+  "web scraping": ["web scraping"],
+  "selenium": ["selenium"],
+  "beautifulsoup": ["beautifulsoup"],
+
+  "spark": ["spark", "apache spark"],
+  "hadoop": ["hadoop"],
+
+  "tableau": ["tableau"],
+  "power bi": ["power bi"],
+
+  "cybersecurity": ["cybersecurity", "information security"],
+  "encryption": ["encryption"],
+  "authentication": ["authentication"],
+  "authorization": ["authorization"],
+
+  "agile": ["agile"],
+  "scrum": ["scrum"],
+  "kanban": ["kanban"],
+
+  "jira": ["jira"],
+  "confluence": ["confluence"],
+
+  "unit testing": ["unit testing"],
+  "integration testing": ["integration testing"],
+
+  "docker compose": ["docker compose"],
+  "nginx": ["nginx"],
+  "apache": ["apache server"],
+
+  "grpc": ["grpc"],
+  "websockets": ["websocket", "websockets"],
+
+  "oauth": ["oauth"],
+  "jwt": ["jwt"],
+
+  "search": ["search", "information retrieval"],
+  "recommendation systems": ["recommender systems", "recommendation systems"],
+
+  "big data": ["big data"],
+  "etl": ["etl"],
+
+  "cloud computing": ["cloud computing"],
+  "serverless": ["serverless"],
+
+  "virtualization": ["virtualization"],
+  "containers": ["containers"],
+
+  "performance optimization": ["performance optimization"],
+  "profiling": ["profiling"],
+
+  "debugging": ["debugging"],
+  "logging": ["logging"],
+
+  "version control": ["version control"],
+
+  "api design": ["api design"],
+  "system design": ["system design"],
+
+  "distributed systems": ["distributed systems"],
+
+  "parallel computing": ["parallel computing"],
+  "multithreading": ["multithreading"],
+
+  "networking": ["networking"],
+  "tcp/ip": ["tcp/ip"],
+
+  "operating systems": ["operating systems"],
+
+  "game development": ["game development"],
+  "unity": ["unity"],
+  "unreal engine": ["unreal"],
+
+  "blockchain": ["blockchain"],
+  "smart contracts": ["smart contracts"],
+
+  "quantum computing": ["quantum computing"]
+}

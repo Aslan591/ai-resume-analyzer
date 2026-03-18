@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Python environment files
+.python-version
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model / cache
+.cache/
+huggingface/
+
+# Optional local env
+.env

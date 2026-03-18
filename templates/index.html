@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyzer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 950px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 32px;
+    }
+    p {
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    label {
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #0b1220;
+      color: #e2e8f0;
+      font-size: 15px;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #38bdf8;
+    }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary {
+      background: #22c55e;
+      color: #08110d;
+    }
+    .secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .result {
+      margin-top: 24px;
+      background: #0b1220;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 20px;
+      display: none;
+    }
+    .result.show {
+      display: block;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card-title {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .card-value {
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .lists {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 10px 0 0;
+    }
+    li { margin-bottom: 6px; }
+    .recommendations {
+      margin-top: 18px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: #e5e7eb;
+    }
+    .status {
+      margin-top: 12px;
+      color: #fbbf24;
+      font-weight: 600;
+      min-height: 22px;
+    }
+    @media (max-width: 900px) {
+      .grid, .stats, .lists { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Resume Analyzer</h1>
+    <p>Paste your resume text and job description (in English).</p>
+
+    <div class="grid">
+      <div class="field">
+        <label for="resume">Resume text</label>
+        <textarea id="resume" placeholder="Paste your resume here..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="job">Job description</label>
+        <textarea id="job" placeholder="Paste job description here..."></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="analyzeBtn">Analyze</button>
+      <button class="secondary" id="fillDemoBtn">Demo data</button>
+      <button class="secondary" id="clearBtn">Clear</button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="result" id="result">
+      <div class="stats">
+        <div class="card">
+          <div class="card-title">Skill match</div>
+          <div class="card-value" id="skillScore">0%</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Semantic match</div>
+          <div class="card-value" id="semanticScore">0%</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Final score</div>
+          <div class="card-value" id="finalScore">0%</div>
+        </div>
+      </div>
+
+      <div class="lists">
+        <div class="card">
+          <strong>Matched skills</strong>
+          <ul id="matchedSkills"></ul>
+        </div>
+        <div class="card">
+          <strong>Missing skills</strong>
+          <ul id="missingSkills"></ul>
+        </div>
+        <div class="card">
+          <strong>Extra skills</strong>
+          <ul id="extraSkills"></ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <strong>Recommendations</strong>
+        <div class="recommendations" id="recommendations"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = '/analyze';
+
+    const resume = document.getElementById('resume');
+    const job = document.getElementById('job');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const fillDemoBtn = document.getElementById('fillDemoBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const statusBox = document.getElementById('status');
+    const resultBox = document.getElementById('result');
+
+    function renderList(elementId, items) {
+      const el = document.getElementById(elementId);
+      el.innerHTML = '';
+
+      if (!items || items.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'None';
+        el.appendChild(li);
+        return;
+      }
+
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        el.appendChild(li);
+      });
+    }
+
+    async function analyzeResume() {
+      const resumeText = resume.value.trim();
+      const jobText = job.value.trim();
+
+      if (!resumeText || !jobText) {
+        statusBox.textContent = 'Please fill in both fields.';
+        return;
+      }
+
+      statusBox.textContent = 'Sending request to FastAPI...';
+      analyzeBtn.disabled = true;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            resume_text: resumeText,
+            job_text: jobText
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Server returned error ' + response.status);
+        }
+
+        const data = await response.json();
+
+        document.getElementById('skillScore').textContent = data.skill_match_score.toFixed(1) + '%';
+        document.getElementById('semanticScore').textContent = data.semantic_match_score.toFixed(1) + '%';
+        document.getElementById('finalScore').textContent = data.final_match_score.toFixed(1) + '%';
+        document.getElementById('recommendations').textContent = data.recommendations;
+
+        renderList('matchedSkills', data.matched_skills);
+        renderList('missingSkills', data.missing_skills);
+        renderList('extraSkills', data.extra_skills);
+
+        resultBox.classList.add('show');
+        statusBox.textContent = 'Done.';
+      } catch (error) {
+        console.error(error);
+        statusBox.textContent = 'Error connecting to FastAPI. Check if the server is running and CORS is enabled.';
+      } finally {
+        analyzeBtn.disabled = false;
+      }
+    }
+
+    analyzeBtn.addEventListener('click', analyzeResume);
+
+    fillDemoBtn.addEventListener('click', () => {
+      resume.value = 'Python developer with FastAPI, Docker, Git, SQL, PostgreSQL, pandas and machine learning experience.';
+      job.value = 'We are looking for a Python developer with FastAPI, SQL, Docker, Git, REST API, Linux and PostgreSQL.';
+      statusBox.textContent = 'Demo data inserted.';
+    });
+
+    clearBtn.addEventListener('click', () => {
+      resume.value = '';
+      job.value = '';
+      resultBox.classList.remove('show');
+      statusBox.textContent = '';
+    });
+  </script>
+</body>
+</html>
