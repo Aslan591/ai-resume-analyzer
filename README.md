@@ -56,41 +56,23 @@ Pipeline:
 
 ---
 
-## Технологии
+## Тесты
 
-* Python
-* FastAPI
-* Pydantic
-* Ollama (LLM)
-* Jinja2 (шаблоны)
+В проект добавлены базовые автоматические тесты с использованием `pytest`.
 
----
+Они проверяют:
 
-## API
+* извлечение навыков из текста
+* сравнение навыков резюме и вакансии
+* корректную работу API
+* валидацию входных данных
+* fallback-логику, если AI недоступен
 
-### POST /analyze
+Запуск тестов:
 
-**Request:**
+```bash
+pytest -v tests/
 
-```json
-{
-  "resume_text": "...",
-  "job_text": "..."
-}
-```
-
-**Response:**
-
-```json
-{
-  "skill_match_score": 75,
-  "semantic_match_score": 68,
-  "final_match_score": 72,
-  "matched_skills": ["Python", "SQL"],
-  "missing_skills": ["Docker"],
-  "extra_skills": ["HTML"],
-  "recommendations": "..."
-}
 ```
 
 ---
@@ -214,41 +196,23 @@ Pipeline:
 
 ---
 
-## Technologies
+## Tests
 
-* Python
-* FastAPI
-* Pydantic
-* Ollama (LLM)
-* Jinja2 (templates)
+The project includes basic automated tests written with `pytest`.
 
----
+They check:
 
-## API
+* skill extraction from text
+* resume-to-job skill matching
+* correct API behavior
+* input validation
+* fallback logic when the AI service is unavailable
 
-### POST /analyze
+Run tests with:
 
-**Request:**
+```bash
+pytest -v tests/
 
-```json
-{
-  "resume_text": "...",
-  "job_text": "..."
-}
-```
-
-**Response:**
-
-```json
-{
-  "skill_match_score": 75,
-  "semantic_match_score": 68,
-  "final_match_score": 72,
-  "matched_skills": ["Python", "SQL"],
-  "missing_skills": ["Docker"],
-  "extra_skills": ["HTML"],
-  "recommendations": "..."
-}
 ```
 
 ---
